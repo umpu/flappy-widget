@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>
+body{font-family:sans-serif;text-align:center;padding:10px;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+button{font-size:1.5em;padding:10px 20px;margin:10px;border:none;border-radius:8px;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff);cursor:pointer}
+#count{font-size:3em;font-weight:bold;margin:10px}
+</style></head>
+<body>
+<div id="count">0</div>
+<button onclick="inc()">+1</button>
+<button onclick="reset()">Reset</button>
+<script>
+let n=0;const el=document.getElementById('count');
+function inc(){el.textContent=++n}
+function reset(){el.textContent=n=0}
+</script>
+</body>
+</html>

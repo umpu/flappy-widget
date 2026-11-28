@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+# состояние и журнал живого бота: у каждого своё, в историю не идут
+bot/sent.json
+*.log
+# токен бота лежит вне проекта: ~/.config/flappy-bot/token (0600) или FLAPPY_BOT_TOKEN

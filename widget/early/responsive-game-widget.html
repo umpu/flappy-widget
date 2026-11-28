@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: var(--tg-theme-bg-color, #fff);
+      color: var(--tg-theme-text-color, #000);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 280px;
+    }
+    .cell {
+      aspect-ratio: 1;
+      background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+    @media (max-width: 360px) {
+      .cell { font-size: 1.5rem; }
+      .board { max-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board" id="board"></div>
+  <script>
+    const board = document.getElementById('board');
+    for (let i = 0; i < 9; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.dataset.index = i;
+      cell.onclick = () => {
+        if (!cell.textContent) cell.textContent = 'X'; // заглушка
+      };
+      board.appendChild(cell);
+    }
+  </script>
+</body>
+</html>
