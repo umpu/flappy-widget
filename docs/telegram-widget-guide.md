@@ -39,7 +39,7 @@
 - изображения в виде `data:` URL или inline SVG;
 - **никаких** внешних скриптов, шрифтов, картинок по URL.
 
-Пример минимального счётчика (файл `counter-widget.html` уже лежит в `/Users/macbookair`):
+Пример минимального счётчика (файл `counter-widget.html` лежит в `widget/early/`):
 
 ```html
 <div id="n" style="font-size:3em;text-align:center">0</div>

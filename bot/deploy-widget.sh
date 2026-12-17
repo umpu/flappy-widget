@@ -9,8 +9,9 @@ src=$root/widget/flappy-bird-widget.min.html
 live=$HOME/flappy-bot-widget.html
 label=com.gorbunovcore.flappybot
 [ -f "$src" ] || { echo "нет $src" >&2; exit 1; }
-mkdir -p "$HOME/GorbunCore/backups"
-cp -p "$live" "$HOME/GorbunCore/backups/flappy-bot-widget.html.bak-$(date +%Y%m%d-%H%M%S)" 2>/dev/null || true
+backups=${FLAPPY_BACKUP_DIR:-$HOME/.local/share/flappy-bot/backups}
+mkdir -p "$backups"
+cp -p "$live" "$backups/flappy-bot-widget.html.bak-$(date +%Y%m%d-%H%M%S)" 2>/dev/null || true
 install -m 644 "$src" "$live"
 echo "виджет обновлён: $live"
 [ "${1:-}" = --no-restart ] && exit 0

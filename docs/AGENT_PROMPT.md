@@ -5,13 +5,13 @@ Telegram HTML-виджет (Bot API 10.4) — мини-игра Flappy Bird, к�
 
 
 ## Где находится
-- Файл виджета: `/Users/macbookair/flappy-bird-widget.html` (текущая версия — неудачная, можно переписать с нуля).
-- Рабочая папка: `/Users/macbookair`.
+- Файл виджета: `<путь>/flappy-bird-widget.html` (текущая версия — неудачная, можно переписать с нуля).
+- Рабочая папка: `<рабочая папка>`.
 
 ## Доступы
-- Бот: **@bigminiapp_bot**, id `9136484113`.
-- Токен: `9136484113:<TOKEN>`.
-- chat_id пользователя: `1132627809` (@enhnc).
+- Бот: **@your_bot**, id `<BOT_ID>`.
+- Токен: `<BOT_ID>:<TOKEN>` — в репозиторий не попадает, живёт в `~/.config/flappy-bot/token`.
+- chat_id пользователя: `<CHAT_ID>`.
 - Токен валиден (getMe ok), пользователь уже нажимал /start.
 
 ## Как отправить виджет
@@ -21,10 +21,10 @@ Telegram HTML-виджет (Bot API 10.4) — мини-игра Flappy Bird, к�
 import json, urllib.request, gzip
 html = open('flappy-bird-widget.html').read()
 print('gz9', len(gzip.compress(html.encode(), 9)))
-payload = {'chat_id': 1132627809, 'html': html, 'caption': 'Flappy Bird',
+payload = {'chat_id': <CHAT_ID>, 'html': html, 'caption': 'Flappy Bird',
            'allow_queries': True, 'width': 288, 'height': 512}
 req = urllib.request.Request(
-  'https://api.telegram.org/bot9136484113:<TOKEN>/sendWidget',
+  'https://api.telegram.org/bot<BOT_ID>:<TOKEN>/sendWidget',
   data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
 print(urllib.request.urlopen(req).read().decode())
 ```
