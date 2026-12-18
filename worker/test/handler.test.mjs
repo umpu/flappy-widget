@@ -117,3 +117,48 @@ test('размеры пузыря берутся из окружения', async
   assert.equal(calls[0].body.width, 320);
   assert.equal(calls[0].body.height, 480);
 });
+
+function setupRequest(body, { token = SECRET } = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token !== null) headers['X-Setup-Token'] = token;
+  return new Request('https://bot.example.workers.dev/setup', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(body),
+  });
+}
+
+test('/setup без секрета — 403', async () => {
+  const calls = stubFetch();
+  const res = await handler.fetch(setupRequest({ action: 'getMe' }, { token: null }), env());
+  assert.equal(res.status, 403);
+  assert.equal(calls.length, 0);
+});
+
+test('/setup setWebhook строит адрес хука и секрет из окружения', async () => {
+  const calls = stubFetch({ ok: true, result: true });
+  const res = await handler.fetch(setupRequest({ action: 'setWebhook' }), env());
+  assert.equal(res.status, 200);
+  assert.match(calls[0].url, /\/setWebhook$/);
+  assert.equal(calls[0].body.url, 'https://bot.example.workers.dev/hook');
+  assert.equal(calls[0].body.secret_token, SECRET);
+  assert.deepEqual(calls[0].body.allowed_updates, ['message']);
+  assert.equal(await res.text(), '{"ok":true,"result":true}');
+});
+
+test('/setup getMe не подставляет тело и не отдаёт токен в ответе', async () => {
+  const calls = stubFetch({ ok: true, result: { username: 'flappy_bot' } });
+  const res = await handler.fetch(setupRequest({ action: 'getMe' }), env());
+  assert.match(calls[0].url, /\/getMe$/);
+  assert.deepEqual(calls[0].body, {});
+  const text = await res.text();
+  assert.ok(!text.includes('123:abc'), 'ответ не должен содержать токен');
+  assert.match(text, /flappy_bot/);
+});
+
+test('/setup неизвестное действие — 400, без обращения к Telegram', async () => {
+  const calls = stubFetch();
+  const res = await handler.fetch(setupRequest({ action: 'purge' }), env());
+  assert.equal(res.status, 400);
+  assert.equal(calls.length, 0);
+});
