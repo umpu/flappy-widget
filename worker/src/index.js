@@ -19,8 +19,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/healthz') return new Response('ok');
 
-    if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
     if (env.HOOK_PATH && url.pathname !== env.HOOK_PATH) return new Response('not found', { status: 404 });
+    if (request.method !== 'POST') return new Response('method not allowed', { status: 405 });
 
     const secret = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
     if (!equal(secret, env.WEBHOOK_SECRET)) return new Response('forbidden', { status: 403 });

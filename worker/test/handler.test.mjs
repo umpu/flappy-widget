@@ -104,6 +104,8 @@ test('чужой путь — 404, не POST — 405', async () => {
   const calls = stubFetch();
   const wrongPath = await handler.fetch(hook(privateMessage(), { path: '/other' }), env());
   assert.equal(wrongPath.status, 404);
+  const getUnknown = await handler.fetch(hook(null, { method: 'GET', path: '/nope' }), env());
+  assert.equal(getUnknown.status, 404);
   const wrongMethod = await handler.fetch(hook(null, { method: 'GET' }), env());
   assert.equal(wrongMethod.status, 405);
   assert.equal(calls.length, 0);
