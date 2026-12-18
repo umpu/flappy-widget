@@ -69,6 +69,8 @@ test('новый чат получает виджет, chat_id сохраняе�
   assert.equal(calls[0].body.chat_id, 42);
   assert.equal(calls[0].body.allow_queries, false);
   assert.ok(calls[0].body.html.includes('<'), 'HTML виджета попал в тело запроса');
+  assert.equal('width' in calls[0].body, false, 'без WIDGET_WIDTH размеры не отправляются');
+  assert.equal('height' in calls[0].body, false, 'без WIDGET_HEIGHT размеры не отправляются');
   assert.equal(e.SENT.store.get('42'), '777');
 });
 
