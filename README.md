@@ -40,7 +40,22 @@ bot/flappy-bot.py                    бот; токен читается из FL
 bot/sent.json.example                формат состояния
 bot/deploy-widget.sh                 положить min.html в live и перезапустить бота
 bot/stats.sh                         статистика живого бота (только чтение: файлы и getMe/getWebhookInfo)
+worker/                              тот же бот на Cloudflare Workers: вебхук + KV, без своей машины
 ```
+
+## Два способа держать бота
+
+| | `bot/flappy-bot.py` | `worker/` |
+|---|---|---|
+| где живёт | своя машина, LaunchAgent | Cloudflare Workers |
+| как узнаёт о сообщении | `getUpdates` в цикле | вебхук от Telegram |
+| состояние | `~/flappy-bot-sent.json` | KV (`SENT`) |
+| токен | файл `0600` или окружение | `wrangler secret` |
+| если машина выключена | бот молчит | работает |
+
+Переезд описан в [worker/README.md](worker/README.md). Оба варианта взаимоисключающие: пока стоит
+вебхук, `getUpdates` у python-бота не получает апдейтов, и наоборот.
+
 
 ## Как это живёт у автора
 

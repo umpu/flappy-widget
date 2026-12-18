@@ -5,3 +5,8 @@ __pycache__/
 bot/sent.json
 *.log
 # токен бота лежит вне проекта: ~/.config/flappy-bot/token (0600) или FLAPPY_BOT_TOKEN
+# worker: зависимости, локальное состояние wrangler и сгенерированный виджет
+worker/node_modules/
+worker/.wrangler/
+worker/src/widget.js
+worker/.dev.vars

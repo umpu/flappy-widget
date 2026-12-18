@@ -1,0 +1,15 @@
+name = "flappy-widget-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+# id выдаёт: npx wrangler kv namespace create SENT
+[[kv_namespaces]]
+binding = "SENT"
+id = "ВСТАВЬТЕ_ID_ИЗ_КОМАНДЫ_kv_namespace_create"
+
+[vars]
+HOOK_PATH = "/hook"
+
+[observability]
+enabled = true
